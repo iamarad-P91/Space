@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTERACTIVE UNIVERSE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Three.js is loaded from a CDN, so no install step is needed -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <canvas id="scene"></canvas>
+  <div id="labels"></div>
+
+  <!-- Top: title -->
+  <header class="title">
+    <h1>INTERACTIVE UNIVERSE</h1>
+    <p>EXPLORE THE UNKNOWN</p>
+  </header>
+
+  <!-- Left: planet list -->
+  <nav id="planet-list" class="glass" aria-label="Planets">
+    <h2>PLANETS</h2>
+    <ul id="list"></ul>
+  </nav>
+
+  <!-- Right: information panel -->
+  <aside id="info" class="glass" aria-live="polite">
+    <button id="close" aria-label="Close panel">&times;</button>
+    <div id="i-body">
+      <span id="i-type" class="tag"></span>
+      <h2 id="i-name"></h2>
+      <dl class="stats">
+        <div><dt>DISTANCE FROM SUN</dt><dd id="i-dist"></dd></div>
+        <div><dt>DIAMETER</dt><dd id="i-diam"></dd></div>
+        <div><dt>ORBITAL PERIOD</dt><dd id="i-per"></dd></div>
+      </dl>
+      <p id="i-desc"></p>
+    </div>
+    <button id="focus" class="btn">FOCUS ON PLANET</button>
+  </aside>
+
+  <!-- Bottom: control guide -->
+  <footer id="hud" class="glass">
+    <ul>
+      <li><b>DRAG</b> to rotate</li>
+      <li><b>SCROLL</b> to zoom</li>
+      <li><b>CLICK</b> a planet to explore</li>
+    </ul>
+    <button id="reset" class="btn small">RESET VIEW</button>
+  </footer>
+
+  <!-- Loading screen -->
+  <div id="loader">
+    <div class="orbits">
+      <i style="--s:0;--t:3.2s;--c:#8fdcff"></i>
+      <i style="--s:22px;--t:2.1s;--c:#b49bff"></i>
+      <i style="--s:44px;--t:1.3s;--c:#ffb86b"></i>
+      <b></b>
+    </div>
+    <h1>INTERACTIVE UNIVERSE</h1>
+    <div class="bar"><span id="bar"></span></div>
+    <p id="status">INITIALIZING</p>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
